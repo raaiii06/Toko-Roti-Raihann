@@ -28,13 +28,13 @@
                 @auth
                     <a href="{{ route('profile.edit') }}" class="me-2">Halo, {{ auth()->user()->name }}</a>
 
-                    @if (auth()->user()->role === 'admin')
-                        <a href="{{ route('cart.index') }}" class="btn btn-success btn-sm">Keranjang</a>
-                        <a href="{{ route('products.create') }}" class="btn btn-success btn-sm">Tambah Produk</a>
-                        <a href="{{ route('categories.index') }}" class="btn btn-secondary btn-sm">Kategori</a>
-                        <a href="{{ route('orders.index') }}" class="btn btn-secondary btn-sm">Penjualan</a>
-                    @endif
-
+                   @if (auth()->user()->role === 'admin')
+    <a href="{{ route('products.create') }}" class="btn btn-success btn-sm">Tambah Produk</a>
+    <a href="{{ route('categories.index') }}" class="btn btn-secondary btn-sm">Kategori</a>
+    <a href="{{ route('orders.index') }}" class="btn btn-secondary btn-sm">Penjualan</a>
+@else
+    <a href="{{ route('cart.index') }}" class="btn btn-success btn-sm">Keranjang</a>
+@endif
                     <form action="{{ route('logout') }}" method="POST" style="display:inline;">
                         @csrf
                         <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>

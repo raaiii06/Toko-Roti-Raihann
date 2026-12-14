@@ -31,6 +31,14 @@
 
             </div>
 
+            {{-- Tombol tambah kategori --}}
+            <div class="text-end mb-4">
+                <a href="{{ route('categories.create') }}"
+                   class="btn btn-success">
+                    + Tambah Kategori
+                </a>
+            </div>
+
             <div class="row g-3">
 
                 @forelse ($categories as $category)
@@ -47,29 +55,29 @@
                                 {{ $category->description }}
                             </span>
 
-<div class="mt-3">
+                            <div class="mt-3">
 
-    <a href="{{ route('categories.edit', $category->id) }}"
-       class="btn btn-primary btn-sm">
-        Edit
-    </a>
+                                <a href="{{ route('categories.edit', $category->id) }}"
+                                   class="btn btn-primary btn-sm">
+                                    Edit
+                                </a>
 
-    <form action="{{ route('categories.destroy', $category->id) }}"
-          method="POST"
-          class="d-inline">
+                                <form action="{{ route('categories.destroy', $category->id) }}"
+                                      method="POST"
+                                      class="d-inline">
 
-        @csrf
-        @method('DELETE')
+                                    @csrf
+                                    @method('DELETE')
 
-        <button type="submit" class="btn btn-danger btn-sm"
-                onclick="return confirm('Yakin ingin menghapus kategori ini?')">
-            Hapus
-        </button>
+                                    <button type="submit"
+                                            class="btn btn-danger btn-sm"
+                                            onclick="return confirm('Yakin ingin menghapus kategori ini?')">
+                                        Hapus
+                                    </button>
 
-    </form>
+                                </form>
 
-</div>
-
+                            </div>
 
                         </div>
 
