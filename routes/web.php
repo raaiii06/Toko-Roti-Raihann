@@ -9,7 +9,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProfileController;
 
 Route::get('/', function () {
-    return view('home');
+    return redirect()->route('products.index');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
@@ -22,7 +22,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
 Route::resource('products', ProductController::class)
     ->only(['index', 'show']);
-    
+
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.process');
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -38,9 +38,11 @@ Route::get('/cart', [CartController::class, 'index'])
 Route::post('/cart/checkout', [CartController::class, 'checkout'])
     ->middleware('auth')
     ->name('cart.checkout');
+
 Route::get('/orders', [OrderController::class, 'index'])
     ->middleware(['auth', 'role:admin'])
     ->name('orders.index');
+
 Route::get('/profile', [ProfileController::class, 'edit'])
     ->middleware('auth')
     ->name('profile.edit');

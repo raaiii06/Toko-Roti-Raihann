@@ -35,6 +35,7 @@
 @else
     <a href="{{ route('cart.index') }}" class="btn btn-success btn-sm">Keranjang</a>
 @endif
+
                     <form action="{{ route('logout') }}" method="POST" style="display:inline;">
                         @csrf
                         <button type="submit" class="btn btn-outline-danger btn-sm">Logout</button>
