@@ -17,7 +17,7 @@
     <div class="container-fluid about py-5">
         <div class="container">
 
-            {{-- Bar atas: menu menyesuaikan status login dan role --}}
+        
             <div class="text-end mb-3">
 
                 @guest
